@@ -1,8 +1,11 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import expressLayouts from "express-ejs-layouts";
 import session from "express-session";
 import path from "path";
 import passportMiddleware from './middleware/passportMiddleware';
+
 
 const port = process.env.port || 8000;
 
@@ -50,3 +53,18 @@ app.use("/auth", authRoute);
 app.listen(port, () => {
   console.log(`🚀 Server has started on port ${port}`);
 });
+
+
+// making type for serialUser  and deserialUser
+declare global {
+    namespace Express {
+        // tslint:disable-next-line:no-empty-interface
+        interface AuthInfo {}
+        // tslint:disable-next-line:no-empty-interface
+        interface User {
+          id: number,
+          name: string,
+          email: string,
+          password: string
+
+        }}}
